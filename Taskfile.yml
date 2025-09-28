@@ -1,0 +1,50 @@
+# https://taskfile.dev
+
+version: '3'
+
+vars:
+  CONTENT_DIR: content
+  OUTPUT_DIR: dist
+  TEMPLATE: with_msal
+  ENV_FILE: build-environment.yml
+  ENV_NAME: jupyterlite
+
+tasks:
+  default:
+    cmds:
+      - task: build
+
+  setup:
+    desc: Setup the environment using micromamba
+    cmds:
+      - echo "Setting up environment from {{.ENV_FILE}}"
+      - micromamba create -n {{.ENV_NAME}} -f {{.ENV_FILE}}
+
+    status:
+      - micromamba env list | grep -q "{{.ENV_NAME}}"
+
+  build:
+    desc: Build the JupyterLite site
+    deps: [setup]
+    cmds:
+      - |
+        micromamba run -n {{.ENV_NAME}} \
+          JUPYTERLITE_XEUS_PREFIX=$CONDA_PREFIX \
+          voici build --contents {{.CONTENT_DIR}} --output-dir {{.OUTPUT_DIR}} --apps lab # --template {{.TEMPLATE}}
+    sources:
+      - "{{.CONTENT_DIR}}/**/*"
+      - "{{.ENV_FILE}}"
+    generates:
+      - "{{.OUTPUT_DIR}}/**/*"
+
+  clean:
+    desc: Clean the build directory
+    cmds:
+      - rm -rf {{.OUTPUT_DIR}}
+
+  docker:
+    cmds: 
+      - docker build -t jupyterlite-site .
+      - docker run -p 8000:8000 jupyterlite-site
+
+    
