@@ -1,10 +1,17 @@
 name: build-env
 channels:
   - conda-forge
+  # - emscripten-forge
+  # - nodefaults
 dependencies:
   - jupyterlite-pyodide-kernel
   - jupyterlite-xeus>=2.0.0,<3
   - voici_core>=0.7,<0.8
 
-  # - voila-gridstack
   - ipywebrtc
+  - nodejs
+  - pip
+  - pip:
+    # -
+    # fork of <git+https://github.com/timkpaine/jupyterlab_commands.git> with modifications
+    - git+https://github.com/eissar/jupyterlab_commands

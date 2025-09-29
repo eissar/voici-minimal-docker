@@ -7,6 +7,14 @@ and I was experiencing weird wsl issues (can't build on win d/t emscripten)
 
 👎 python
 
+## Running
+wsl :
+
+micromamba create --name jl -f build-environment.yml
+# micromamba clean -a
+
+
+
 # Voici demo
 
 [![lite-badge](https://jupyterlite.rtfd.io/en/latest/_static/badge.svg)](https://voila-dashboards.github.io/voici-demo)
